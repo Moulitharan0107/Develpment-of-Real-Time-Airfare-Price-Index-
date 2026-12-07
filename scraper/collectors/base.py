@@ -1,12 +1,22 @@
-"""Base interface for authorised airfare data sources.
 
-Implement a source adapter only after confirming the source permits automated access.
-"""
 from abc import ABC, abstractmethod
-from typing import Any
+from typing import List
 
-class FareSource(ABC):
+from scraper.models import AirfareRecord
+
+
+class BaseCollector(ABC):
+    """Base class for all airfare website collectors."""
+
+    def __init__(self, source_name: str):
+        self.source_name = source_name
+
     @abstractmethod
-    def fetch_fares(self, origin: str, destination: str, departure_date: str) -> list[dict[str, Any]]:
-        """Return normalised fare observations from an authorised source."""
-        raise NotImplementedError
+    async def collect(
+        self,
+        origin: str,
+        destination: str,
+        departure_date: str
+    ) -> List[AirfareRecord]:
+        """Collect airfare records from a travel website."""
+        pass
